@@ -24,13 +24,18 @@
   --color-info-container: #DBEAFE;
   --color-on-info-container: #1E3A8A;
 
-  /* Admin Dark Navy Theme Tokens */
-  --color-navy-bg: #0B1324;
-  --color-navy-surface: #111C33;
-  --color-navy-surface-elevated: #182642;
-  --color-navy-border: #263859;
-  --color-navy-text: #F1F5F9;
-  --color-navy-text-muted: #94A3B8;
+  /* Admin Burgundy + Cream + Gold CRM Theme Tokens */
+  --color-admin-primary: #720D2D;
+  --color-admin-primary-hover: #570820;
+  --color-admin-bg: #FFF8EB;
+  --color-admin-sidebar: #FFF3D6;
+  --color-admin-card: #FFFFFF;
+  --color-admin-gold: #FFB900;
+  --color-admin-text: #332126;
+  --color-admin-muted: #74666A;
+  --color-admin-border: #E7D9D1;
+  --color-admin-success: #176B50;
+  --color-admin-warning: #E9A900;
 
   /* Light Palette Tokens */
   --color-light-primary: #690A27;

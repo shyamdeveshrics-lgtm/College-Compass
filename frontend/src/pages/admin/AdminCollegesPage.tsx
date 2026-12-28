@@ -193,13 +193,13 @@ export function AdminCollegesPage() {
     <div className="flex flex-col gap-6">
       <header className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
-          <span className="font-label text-label-sm text-emerald-400 uppercase tracking-wider">
+          <span className="font-label text-label-sm text-admin-success uppercase tracking-wider">
             Institution Catalog
           </span>
-          <h1 className="font-headline text-display-md-mobile sm:text-display-md text-white">
+          <h1 className="font-headline text-display-md-mobile sm:text-display-md text-admin-primary">
             College Management
           </h1>
-          <p className="font-body text-body-md text-navy-text-muted">
+          <p className="font-body text-body-md text-admin-muted">
             Add, update, and link courses for private colleges across Tamil
             Nadu.
           </p>
@@ -208,7 +208,7 @@ export function AdminCollegesPage() {
         <button
           type="button"
           onClick={openCreate}
-          className="inline-flex items-center gap-2 px-5 py-2.5 rounded bg-accent text-on-accent font-label text-label-lg hover:brightness-95 cursor-pointer w-fit"
+          className="inline-flex items-center gap-2 px-5 py-2.5 rounded bg-admin-gold text-admin-text font-label text-label-lg hover:brightness-95 cursor-pointer w-fit shadow-sm"
         >
           <PlusIcon className="w-4 h-4" />
           <span>Add College</span>
@@ -219,28 +219,28 @@ export function AdminCollegesPage() {
         <div
           className={`p-4 rounded-md border font-body text-body-sm ${
             banner.type === 'success'
-              ? 'bg-emerald-500/15 border-emerald-400/30 text-emerald-200'
-              : 'bg-rose-500/15 border-rose-400/30 text-rose-200'
+              ? 'bg-admin-success/10 border-admin-success/30 text-admin-success'
+              : 'bg-light-error-container border-light-error/30 text-light-on-error-container'
           }`}
         >
           {banner.text}
         </div>
       )}
 
-      <section className="bg-navy-surface border border-navy-border rounded-lg overflow-hidden">
+      <section className="bg-admin-card border border-admin-border rounded-lg overflow-hidden shadow-[0_2px_10px_rgba(51,33,38,0.03)]">
         {isLoading ? (
           <div className="py-16 flex justify-center">
-            <SpinnerIcon className="w-7 h-7 text-accent animate-spin" />
+            <SpinnerIcon className="w-7 h-7 text-admin-primary animate-spin" />
           </div>
         ) : colleges.length === 0 ? (
-          <p className="p-10 text-center text-navy-text-muted">
+          <p className="p-10 text-center text-admin-muted">
             No colleges listed yet.
           </p>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="bg-navy-surface-elevated border-b border-navy-border text-navy-text-muted font-label text-label-sm">
+                <tr className="bg-admin-sidebar border-b border-admin-border text-admin-text font-label text-label-sm">
                   <th className="p-4">College</th>
                   <th className="p-4">City</th>
                   <th className="p-4">Category</th>
@@ -249,16 +249,16 @@ export function AdminCollegesPage() {
                   <th className="p-4 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-navy-border text-body-sm">
+              <tbody className="divide-y divide-admin-border text-body-sm">
                 {colleges.map((c) => (
-                  <tr key={c.id} className="hover:bg-navy-surface-elevated/50">
+                  <tr key={c.id} className="hover:bg-admin-bg/70">
                     <td className="p-4">
-                      <p className="text-white font-medium">{c.name}</p>
-                      <p className="text-xs text-navy-text-muted">{c.type}</p>
+                      <p className="text-admin-text font-medium">{c.name}</p>
+                      <p className="text-xs text-admin-muted">{c.type}</p>
                     </td>
-                    <td className="p-4 text-navy-text">{c.city}</td>
-                    <td className="p-4 text-navy-text">{c.category}</td>
-                    <td className="p-4 text-navy-text tabular-nums">
+                    <td className="p-4 text-admin-text">{c.city}</td>
+                    <td className="p-4 text-admin-text">{c.category}</td>
+                    <td className="p-4 text-admin-text tabular-nums">
                       {c._count?.courses ?? c.courses?.length ?? 0}
                     </td>
                     <td className="p-4">
@@ -269,14 +269,14 @@ export function AdminCollegesPage() {
                         <button
                           type="button"
                           onClick={() => openEdit(c)}
-                          className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded bg-navy-surface-elevated border border-navy-border text-white font-label text-label-sm hover:border-accent cursor-pointer"
+                          className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded bg-admin-bg border border-admin-border text-admin-text font-label text-label-sm hover:border-admin-primary hover:text-admin-primary cursor-pointer"
                         >
                           <EditIcon className="w-3.5 h-3.5" /> Edit
                         </button>
                         <button
                           type="button"
                           onClick={() => void handleDelete(c)}
-                          className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded border border-rose-400/40 text-rose-300 font-label text-label-sm hover:bg-rose-500/15 cursor-pointer"
+                          className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded border border-light-error/40 text-light-error font-label text-label-sm hover:bg-light-error-container cursor-pointer"
                         >
                           <TrashIcon className="w-3.5 h-3.5" /> Delete
                         </button>
@@ -295,20 +295,20 @@ export function AdminCollegesPage() {
           role="dialog"
           aria-modal="true"
           onClick={() => setModalOpen(false)}
-          className="fixed inset-0 z-50 bg-black/70 p-4 flex items-center justify-center overflow-y-auto"
+          className="fixed inset-0 z-50 bg-admin-text/50 p-4 flex items-center justify-center overflow-y-auto"
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-3xl bg-navy-surface border border-navy-border rounded-lg p-6 flex flex-col gap-4 my-auto max-h-[90vh] overflow-y-auto"
+            className="w-full max-w-3xl bg-admin-card border border-admin-border rounded-lg p-6 flex flex-col gap-4 my-auto max-h-[90vh] overflow-y-auto shadow-xl"
           >
-            <div className="flex items-center justify-between border-b border-navy-border pb-3">
-              <h2 className="font-headline text-headline-md text-white">
+            <div className="flex items-center justify-between border-b border-admin-border pb-3">
+              <h2 className="font-headline text-headline-md text-admin-primary">
                 {editing ? 'Edit College' : 'Add College'}
               </h2>
               <button
                 type="button"
                 onClick={() => setModalOpen(false)}
-                className="p-1 text-navy-text-muted hover:text-white cursor-pointer"
+                className="p-1 text-admin-muted hover:text-admin-primary cursor-pointer"
               >
                 <CloseIcon className="w-5 h-5" />
               </button>
@@ -319,19 +319,19 @@ export function AdminCollegesPage() {
               className="grid grid-cols-1 sm:grid-cols-2 gap-4"
             >
               <label className="sm:col-span-2 flex flex-col gap-1">
-                <span className="font-label text-label-sm text-navy-text-muted">
+                <span className="font-label text-label-sm text-admin-muted">
                   College Name *
                 </span>
                 <input
                   required
                   value={form.name}
                   onChange={(e) => setForm({ ...form, name: e.target.value })}
-                  className="px-3 py-2 rounded bg-navy-surface-elevated border border-navy-border text-white text-body-sm focus:border-accent focus:outline-none"
+                  className="px-3 py-2 rounded bg-admin-bg border border-admin-border text-admin-text text-body-sm focus:border-admin-primary focus:outline-none"
                 />
               </label>
 
               <label className="flex flex-col gap-1">
-                <span className="font-label text-label-sm text-navy-text-muted">
+                <span className="font-label text-label-sm text-admin-muted">
                   Short Name
                 </span>
                 <input
@@ -339,35 +339,35 @@ export function AdminCollegesPage() {
                   onChange={(e) =>
                     setForm({ ...form, shortName: e.target.value })
                   }
-                  className="px-3 py-2 rounded bg-navy-surface-elevated border border-navy-border text-white text-body-sm focus:border-accent focus:outline-none"
+                  className="px-3 py-2 rounded bg-admin-bg border border-admin-border text-admin-text text-body-sm focus:border-admin-primary focus:outline-none"
                 />
               </label>
 
               <label className="flex flex-col gap-1">
-                <span className="font-label text-label-sm text-navy-text-muted">
+                <span className="font-label text-label-sm text-admin-muted">
                   City *
                 </span>
                 <input
                   required
                   value={form.city}
                   onChange={(e) => setForm({ ...form, city: e.target.value })}
-                  className="px-3 py-2 rounded bg-navy-surface-elevated border border-navy-border text-white text-body-sm focus:border-accent focus:outline-none"
+                  className="px-3 py-2 rounded bg-admin-bg border border-admin-border text-admin-text text-body-sm focus:border-admin-primary focus:outline-none"
                 />
               </label>
 
               <label className="flex flex-col gap-1">
-                <span className="font-label text-label-sm text-navy-text-muted">
+                <span className="font-label text-label-sm text-admin-muted">
                   Type
                 </span>
                 <input
                   value={form.type}
                   onChange={(e) => setForm({ ...form, type: e.target.value })}
-                  className="px-3 py-2 rounded bg-navy-surface-elevated border border-navy-border text-white text-body-sm focus:border-accent focus:outline-none"
+                  className="px-3 py-2 rounded bg-admin-bg border border-admin-border text-admin-text text-body-sm focus:border-admin-primary focus:outline-none"
                 />
               </label>
 
               <label className="flex flex-col gap-1">
-                <span className="font-label text-label-sm text-navy-text-muted">
+                <span className="font-label text-label-sm text-admin-muted">
                   Category
                 </span>
                 <input
@@ -375,12 +375,12 @@ export function AdminCollegesPage() {
                   onChange={(e) =>
                     setForm({ ...form, category: e.target.value })
                   }
-                  className="px-3 py-2 rounded bg-navy-surface-elevated border border-navy-border text-white text-body-sm focus:border-accent focus:outline-none"
+                  className="px-3 py-2 rounded bg-admin-bg border border-admin-border text-admin-text text-body-sm focus:border-admin-primary focus:outline-none"
                 />
               </label>
 
               <label className="flex flex-col gap-1">
-                <span className="font-label text-label-sm text-navy-text-muted">
+                <span className="font-label text-label-sm text-admin-muted">
                   Fees Range
                 </span>
                 <input
@@ -388,12 +388,12 @@ export function AdminCollegesPage() {
                   onChange={(e) =>
                     setForm({ ...form, feesRange: e.target.value })
                   }
-                  className="px-3 py-2 rounded bg-navy-surface-elevated border border-navy-border text-white text-body-sm focus:border-accent focus:outline-none"
+                  className="px-3 py-2 rounded bg-admin-bg border border-admin-border text-admin-text text-body-sm focus:border-admin-primary focus:outline-none"
                 />
               </label>
 
               <label className="flex flex-col gap-1">
-                <span className="font-label text-label-sm text-navy-text-muted">
+                <span className="font-label text-label-sm text-admin-muted">
                   Accreditation
                 </span>
                 <input
@@ -401,34 +401,34 @@ export function AdminCollegesPage() {
                   onChange={(e) =>
                     setForm({ ...form, accreditation: e.target.value })
                   }
-                  className="px-3 py-2 rounded bg-navy-surface-elevated border border-navy-border text-white text-body-sm focus:border-accent focus:outline-none"
+                  className="px-3 py-2 rounded bg-admin-bg border border-admin-border text-admin-text text-body-sm focus:border-admin-primary focus:outline-none"
                 />
               </label>
 
               <label className="flex flex-col gap-1">
-                <span className="font-label text-label-sm text-navy-text-muted">
+                <span className="font-label text-label-sm text-admin-muted">
                   Phone
                 </span>
                 <input
                   value={form.phone}
                   onChange={(e) => setForm({ ...form, phone: e.target.value })}
-                  className="px-3 py-2 rounded bg-navy-surface-elevated border border-navy-border text-white text-body-sm focus:border-accent focus:outline-none"
+                  className="px-3 py-2 rounded bg-admin-bg border border-admin-border text-admin-text text-body-sm focus:border-admin-primary focus:outline-none"
                 />
               </label>
 
               <label className="flex flex-col gap-1">
-                <span className="font-label text-label-sm text-navy-text-muted">
+                <span className="font-label text-label-sm text-admin-muted">
                   Email
                 </span>
                 <input
                   value={form.email}
                   onChange={(e) => setForm({ ...form, email: e.target.value })}
-                  className="px-3 py-2 rounded bg-navy-surface-elevated border border-navy-border text-white text-body-sm focus:border-accent focus:outline-none"
+                  className="px-3 py-2 rounded bg-admin-bg border border-admin-border text-admin-text text-body-sm focus:border-admin-primary focus:outline-none"
                 />
               </label>
 
               <label className="sm:col-span-2 flex flex-col gap-1">
-                <span className="font-label text-label-sm text-navy-text-muted">
+                <span className="font-label text-label-sm text-admin-muted">
                   Description
                 </span>
                 <textarea
@@ -437,31 +437,31 @@ export function AdminCollegesPage() {
                   onChange={(e) =>
                     setForm({ ...form, description: e.target.value })
                   }
-                  className="px-3 py-2 rounded bg-navy-surface-elevated border border-navy-border text-white text-body-sm focus:border-accent focus:outline-none"
+                  className="px-3 py-2 rounded bg-admin-bg border border-admin-border text-admin-text text-body-sm focus:border-admin-primary focus:outline-none"
                 />
               </label>
 
               <div className="sm:col-span-2 flex flex-col gap-2">
-                <span className="font-label text-label-sm text-navy-text-muted">
+                <span className="font-label text-label-sm text-admin-muted">
                   Linked Courses
                 </span>
-                <div className="flex flex-wrap gap-2 max-h-36 overflow-y-auto p-3 rounded bg-navy-surface-elevated border border-navy-border">
+                <div className="flex flex-wrap gap-2 max-h-36 overflow-y-auto p-3 rounded bg-admin-bg border border-admin-border">
                   {courses.map((course) => {
                     const checked = form.courseIds.includes(course.id);
                     return (
                       <label
                         key={course.id}
-                        className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded border text-xs cursor-pointer ${
+                        className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded border text-xs cursor-pointer transition-colors ${
                           checked
-                            ? 'bg-deep-burgundy border-accent/60 text-white'
-                            : 'border-navy-border text-navy-text-muted'
+                            ? 'bg-admin-primary border-admin-primary text-white'
+                            : 'bg-admin-card border-admin-border text-admin-text hover:border-admin-primary'
                         }`}
                       >
                         <input
                           type="checkbox"
                           checked={checked}
                           onChange={() => toggleCourse(course.id)}
-                          className="accent-accent"
+                          className="accent-admin-gold"
                         />
                         {course.code || course.name}
                       </label>
@@ -471,42 +471,42 @@ export function AdminCollegesPage() {
               </div>
 
               <div className="flex items-center gap-5 sm:col-span-2">
-                <label className="inline-flex items-center gap-2 text-body-sm text-navy-text cursor-pointer">
+                <label className="inline-flex items-center gap-2 text-body-sm text-admin-text cursor-pointer">
                   <input
                     type="checkbox"
                     checked={form.isFeatured}
                     onChange={(e) =>
                       setForm({ ...form, isFeatured: e.target.checked })
                     }
-                    className="accent-accent"
+                    className="accent-admin-gold"
                   />
                   Featured on Student Dashboard
                 </label>
-                <label className="inline-flex items-center gap-2 text-body-sm text-navy-text cursor-pointer">
+                <label className="inline-flex items-center gap-2 text-body-sm text-admin-text cursor-pointer">
                   <input
                     type="checkbox"
                     checked={form.isActive}
                     onChange={(e) =>
                       setForm({ ...form, isActive: e.target.checked })
                     }
-                    className="accent-emerald-400"
+                    className="accent-admin-success"
                   />
                   Active
                 </label>
               </div>
 
-              <div className="sm:col-span-2 flex justify-end gap-3 pt-3 border-t border-navy-border">
+              <div className="sm:col-span-2 flex justify-end gap-3 pt-3 border-t border-admin-border">
                 <button
                   type="button"
                   onClick={() => setModalOpen(false)}
-                  className="px-4 py-2 rounded border border-navy-border text-navy-text font-label text-label-md cursor-pointer"
+                  className="px-4 py-2 rounded border border-admin-border text-admin-text hover:bg-admin-bg font-label text-label-md cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={isSaving}
-                  className="inline-flex items-center gap-2 px-5 py-2 rounded bg-deep-burgundy text-white border border-accent/40 font-label text-label-md cursor-pointer disabled:opacity-60"
+                  className="inline-flex items-center gap-2 px-5 py-2 rounded bg-admin-primary text-white hover:bg-admin-primary-hover font-label text-label-md cursor-pointer disabled:opacity-60 transition-colors"
                 >
                   {isSaving && <SpinnerIcon className="w-4 h-4 animate-spin" />}
                   {editing ? 'Save Changes' : 'Add College'}

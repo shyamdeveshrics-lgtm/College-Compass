@@ -7,32 +7,32 @@ const inquiryMeta: Record<
   PENDING: {
     label: 'Pending',
     light: 'bg-warning-container text-on-warning-container border-warning/25',
-    dark: 'bg-amber-500/15 text-amber-300 border-amber-400/30',
+    dark: 'bg-admin-warning/15 text-[#7C5800] border-admin-warning/40',
   },
   UNDER_REVIEW: {
     label: 'Under Review',
     light: 'bg-info-container text-on-info-container border-info/25',
-    dark: 'bg-blue-500/15 text-blue-300 border-blue-400/30',
+    dark: 'bg-info-container text-info border-info/25',
   },
   COUNSELOR_ASSIGNED: {
     label: 'Counselor Assigned',
     light: 'bg-success-container text-on-success-container border-success/25',
-    dark: 'bg-emerald-500/15 text-emerald-300 border-emerald-400/30',
+    dark: 'bg-admin-success/12 text-admin-success border-admin-success/30',
   },
   WAITING_LIST: {
     label: 'Waiting List',
     light: 'bg-warning-container text-on-warning-container border-warning/25',
-    dark: 'bg-amber-500/15 text-amber-300 border-amber-400/30',
+    dark: 'bg-admin-warning/15 text-[#7C5800] border-admin-warning/40',
   },
   JOINED: {
     label: 'Joined',
     light: 'bg-success-container text-on-success-container border-success/25',
-    dark: 'bg-emerald-500/20 text-emerald-300 border-emerald-400/40',
+    dark: 'bg-admin-success/15 text-admin-success border-admin-success/35',
   },
   CLOSED: {
     label: 'Closed',
     light: 'bg-light-surface-container-highest text-light-on-surface-variant border-light-outline-variant',
-    dark: 'bg-slate-700/50 text-slate-300 border-slate-600',
+    dark: 'bg-admin-sidebar text-admin-muted border-admin-border',
   },
 };
 
@@ -43,32 +43,32 @@ const counselingMeta: Record<
   REQUESTED: {
     label: 'Requested',
     light: 'bg-warning-container text-on-warning-container border-warning/25',
-    dark: 'bg-amber-500/15 text-amber-300 border-amber-400/30',
+    dark: 'bg-admin-warning/15 text-[#7C5800] border-admin-warning/40',
   },
   APPROVED: {
     label: 'Approved',
     light: 'bg-info-container text-on-info-container border-info/25',
-    dark: 'bg-emerald-500/15 text-emerald-300 border-emerald-400/30',
+    dark: 'bg-admin-success/12 text-admin-success border-admin-success/30',
   },
   SCHEDULED: {
     label: 'Scheduled',
     light: 'bg-success-container text-on-success-container border-success/25',
-    dark: 'bg-emerald-500/20 text-emerald-300 border-emerald-400/40',
+    dark: 'bg-admin-success/15 text-admin-success border-admin-success/35',
   },
   COMPLETED: {
     label: 'Completed',
     light: 'bg-success-container text-on-success-container border-success/25',
-    dark: 'bg-emerald-500/20 text-emerald-300 border-emerald-400/40',
+    dark: 'bg-admin-success/15 text-admin-success border-admin-success/35',
   },
   REJECTED: {
     label: 'Rejected',
     light: 'bg-light-error-container text-light-on-error-container border-light-error/25',
-    dark: 'bg-rose-500/15 text-rose-300 border-rose-400/30',
+    dark: 'bg-light-error-container text-light-on-error-container border-light-error/30',
   },
   CANCELLED: {
     label: 'Cancelled',
     light: 'bg-light-surface-container-highest text-light-on-surface-variant border-light-outline-variant',
-    dark: 'bg-slate-700/50 text-slate-300 border-slate-600',
+    dark: 'bg-admin-sidebar text-admin-muted border-admin-border',
   },
 };
 
@@ -120,8 +120,8 @@ export function ActiveBadge({
   const classes =
     theme === 'dark'
       ? isActive
-        ? 'bg-emerald-500/15 text-emerald-300 border-emerald-400/35'
-        : 'bg-rose-500/15 text-rose-300 border-rose-400/35'
+        ? 'bg-admin-success/12 text-admin-success border-admin-success/30'
+        : 'bg-light-error-container text-light-on-error-container border-light-error/30'
       : isActive
         ? 'bg-success-container text-on-success-container border-success/25'
         : 'bg-light-error-container text-light-on-error-container border-light-error/25';
@@ -132,7 +132,13 @@ export function ActiveBadge({
     >
       <span
         className={`w-1.5 h-1.5 rounded-full ${
-          isActive ? 'bg-emerald-400' : 'bg-rose-400'
+          theme === 'dark'
+            ? isActive
+              ? 'bg-admin-success'
+              : 'bg-light-error'
+            : isActive
+              ? 'bg-emerald-400'
+              : 'bg-rose-400'
         }`}
       />
       {isActive ? 'Active' : 'Inactive'}

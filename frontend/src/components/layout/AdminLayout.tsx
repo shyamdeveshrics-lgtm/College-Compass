@@ -43,11 +43,11 @@ export function AdminLayout() {
   };
 
   const sidebarContent = (
-    <div className="flex flex-col h-full bg-navy-surface border-r border-navy-border text-navy-text">
+    <div className="flex flex-col h-full bg-admin-sidebar border-r border-admin-border text-admin-text">
       {/* Brand Header */}
-      <div className="p-5 border-b border-navy-border flex items-center justify-between gap-2">
+      <div className="p-5 border-b border-admin-border flex items-center justify-between gap-2">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-md bg-white p-1 border border-accent/50 shrink-0 flex items-center justify-center">
+          <div className="w-10 h-10 rounded-md bg-admin-card p-1 border border-admin-gold/60 shrink-0 flex items-center justify-center">
             <img
               src={logoUrl}
               alt="College Compass"
@@ -55,11 +55,11 @@ export function AdminLayout() {
             />
           </div>
           <div className="flex flex-col min-w-0">
-            <span className="font-headline text-title-md text-white leading-tight truncate">
+            <span className="font-headline text-title-md text-admin-primary leading-tight truncate">
               College Compass
             </span>
-            <span className="inline-flex items-center gap-1.5 font-label text-label-sm text-emerald-400">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+            <span className="inline-flex items-center gap-1.5 font-label text-label-sm text-admin-success">
+              <span className="w-1.5 h-1.5 rounded-full bg-admin-success" />
               Admin Portal
             </span>
           </div>
@@ -68,7 +68,7 @@ export function AdminLayout() {
           type="button"
           onClick={() => setDrawerOpen(false)}
           aria-label="Close navigation menu"
-          className="lg:hidden p-1.5 rounded text-navy-text-muted hover:bg-navy-surface-elevated"
+          className="lg:hidden p-1.5 rounded text-admin-muted hover:bg-admin-bg hover:text-admin-primary"
         >
           <CloseIcon className="w-5 h-5" />
         </button>
@@ -85,8 +85,8 @@ export function AdminLayout() {
             className={({ isActive }) =>
               `flex items-center gap-3 px-3.5 py-2.5 rounded font-label text-label-lg transition-colors duration-state-change ${
                 isActive
-                  ? 'bg-deep-burgundy text-white border border-accent/40 shadow-sm'
-                  : 'text-navy-text-muted hover:bg-navy-surface-elevated hover:text-white'
+                  ? 'bg-admin-gold text-admin-text shadow-sm'
+                  : 'text-admin-text hover:bg-admin-primary/10 hover:text-admin-primary'
               }`
             }
           >
@@ -97,16 +97,16 @@ export function AdminLayout() {
       </nav>
 
       {/* Footer User Card */}
-      <div className="p-3 border-t border-navy-border flex flex-col gap-2">
-        <div className="p-3 rounded-md bg-navy-surface-elevated border border-navy-border flex items-center gap-3">
-          <div className="w-9 h-9 rounded-full bg-accent text-on-accent font-label text-label-md flex items-center justify-center shrink-0">
+      <div className="p-3 border-t border-admin-border flex flex-col gap-2">
+        <div className="p-3 rounded-md bg-admin-card border border-admin-border flex items-center gap-3">
+          <div className="w-9 h-9 rounded-full bg-admin-primary text-white font-label text-label-md flex items-center justify-center shrink-0">
             {initials}
           </div>
           <div className="min-w-0 flex-1">
-            <p className="font-label text-label-md text-white truncate">
+            <p className="font-label text-label-md text-admin-text truncate">
               {user?.fullName || user?.username}
             </p>
-            <p className="font-mono text-[11px] text-navy-text-muted truncate">
+            <p className="font-mono text-[11px] text-admin-muted truncate">
               {user?.username}
             </p>
           </div>
@@ -115,7 +115,7 @@ export function AdminLayout() {
         <button
           type="button"
           onClick={handleLogout}
-          className="w-full flex items-center gap-2.5 px-3.5 py-2 rounded font-label text-label-md text-rose-300 hover:bg-rose-500/10 cursor-pointer transition-colors duration-state-change"
+          className="w-full flex items-center gap-2.5 px-3.5 py-2 rounded font-label text-label-md text-admin-primary hover:bg-admin-primary/10 hover:text-admin-primary-hover cursor-pointer transition-colors duration-state-change"
         >
           <LogoutIcon className="w-4 h-4" />
           <span>Sign Out</span>
@@ -125,7 +125,7 @@ export function AdminLayout() {
   );
 
   return (
-    <div className="min-h-screen bg-navy-bg text-navy-text flex">
+    <div className="min-h-screen bg-admin-bg text-admin-text flex">
       {/* Desktop Sidebar */}
       <aside className="hidden lg:block w-[260px] shrink-0 sticky top-0 h-screen">
         {sidebarContent}
@@ -139,7 +139,7 @@ export function AdminLayout() {
           aria-modal="true"
         >
           <div
-            className="fixed inset-0 bg-black/60"
+            className="fixed inset-0 bg-admin-text/50"
             onClick={() => setDrawerOpen(false)}
           />
           <div className="relative w-[260px] max-w-[85vw] h-full shadow-2xl">
@@ -151,16 +151,16 @@ export function AdminLayout() {
       {/* Main Content */}
       <div className="flex-1 min-w-0 flex flex-col">
         {/* Mobile Top Bar */}
-        <header className="lg:hidden sticky top-0 z-30 bg-navy-surface border-b border-navy-border px-4 py-3 flex items-center justify-between">
+        <header className="lg:hidden sticky top-0 z-30 bg-admin-sidebar border-b border-admin-border px-4 py-3 flex items-center justify-between">
           <button
             type="button"
             onClick={() => setDrawerOpen(true)}
             aria-label="Open navigation menu"
-            className="p-2 rounded text-navy-text hover:bg-navy-surface-elevated"
+            className="p-2 rounded text-admin-primary hover:bg-admin-primary/10"
           >
             <MenuIcon className="w-5 h-5" />
           </button>
-          <span className="font-headline text-title-md text-white">
+          <span className="font-headline text-title-md text-admin-primary">
             College Compass Admin
           </span>
           <span className="w-9" />

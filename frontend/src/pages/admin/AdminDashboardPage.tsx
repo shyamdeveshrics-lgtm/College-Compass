@@ -65,8 +65,8 @@ export function AdminDashboardPage() {
   if (isLoading) {
     return (
       <div className="py-20 flex flex-col items-center justify-center gap-3">
-        <SpinnerIcon className="w-8 h-8 text-accent animate-spin" />
-        <p className="text-navy-text-muted font-body text-body-md">
+        <SpinnerIcon className="w-8 h-8 text-admin-primary animate-spin" />
+        <p className="text-admin-muted font-body text-body-md">
           Loading admin overview...
         </p>
       </div>
@@ -75,7 +75,7 @@ export function AdminDashboardPage() {
 
   if (error || !data) {
     return (
-      <div className="p-6 rounded-lg border border-rose-400/30 bg-rose-500/15 text-rose-200">
+      <div className="p-6 rounded-lg border border-light-error/30 bg-light-error-container text-light-on-error-container">
         {error || 'Unable to load dashboard.'}
       </div>
     );
@@ -87,7 +87,7 @@ export function AdminDashboardPage() {
       value: data.stats.totalStudents,
       sub: `${data.stats.activeStudents} active accounts`,
       icon: UsersIcon,
-      accent: 'text-emerald-400',
+      accent: 'text-admin-success',
       to: '/admin/students',
     },
     {
@@ -95,7 +95,7 @@ export function AdminDashboardPage() {
       value: data.stats.totalColleges,
       sub: `${data.stats.totalCourses} courses listed`,
       icon: BuildingIcon,
-      accent: 'text-accent',
+      accent: 'text-admin-primary',
       to: '/admin/colleges',
     },
     {
@@ -103,7 +103,7 @@ export function AdminDashboardPage() {
       value: data.stats.totalInquiries,
       sub: `${data.stats.joinedInquiries} joined`,
       icon: MailIcon,
-      accent: 'text-emerald-400',
+      accent: 'text-admin-success',
       to: '/admin/inquiries',
     },
     {
@@ -111,7 +111,7 @@ export function AdminDashboardPage() {
       value: data.stats.pendingInquiries,
       sub: 'Needs review',
       icon: MailIcon,
-      accent: 'text-amber-300',
+      accent: 'text-[#9A6F00]',
       to: '/admin/inquiries',
     },
     {
@@ -119,7 +119,7 @@ export function AdminDashboardPage() {
       value: data.stats.upcomingCounselingCount,
       sub: 'Requested & scheduled',
       icon: CalendarIcon,
-      accent: 'text-emerald-400',
+      accent: 'text-admin-success',
       to: '/admin/counseling',
     },
     {
@@ -127,7 +127,7 @@ export function AdminDashboardPage() {
       value: data.stats.totalCourses,
       sub: 'Across TN streams',
       icon: BookIcon,
-      accent: 'text-accent',
+      accent: 'text-admin-primary',
       to: '/admin/courses',
     },
   ];
@@ -137,14 +137,14 @@ export function AdminDashboardPage() {
       {/* Header */}
       <header className="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div className="flex flex-col gap-1">
-          <span className="inline-flex items-center gap-2 font-label text-label-sm text-emerald-400 uppercase tracking-wider">
-            <span className="w-2 h-2 rounded-full bg-emerald-400" />
+          <span className="inline-flex items-center gap-2 font-label text-label-sm text-admin-success uppercase tracking-wider">
+            <span className="w-2 h-2 rounded-full bg-admin-success" />
             Live Operations · 2026–27
           </span>
-          <h1 className="font-headline text-display-md-mobile sm:text-display-md text-white">
+          <h1 className="font-headline text-display-md-mobile sm:text-display-md text-admin-primary">
             Admin CRM Dashboard
           </h1>
-          <p className="font-body text-body-md text-navy-text-muted">
+          <p className="font-body text-body-md text-admin-muted">
             Manage student accounts, partner colleges, courses, admission
             inquiries, and counseling schedules.
           </p>
@@ -152,7 +152,7 @@ export function AdminDashboardPage() {
 
         <Link
           to="/admin/students"
-          className="inline-flex items-center gap-2 px-5 py-2.5 rounded bg-accent text-on-accent font-label text-label-lg hover:brightness-95 transition w-fit"
+          className="inline-flex items-center gap-2 px-5 py-2.5 rounded bg-admin-gold text-admin-text font-label text-label-lg hover:brightness-95 transition w-fit shadow-sm"
         >
           <PlusIcon className="w-4 h-4" />
           <span>Create Student Account</span>
@@ -165,13 +165,13 @@ export function AdminDashboardPage() {
           <Link
             key={label}
             to={to}
-            className="bg-navy-surface border border-navy-border rounded-lg p-5 hover:border-deep-burgundy transition-colors flex flex-col gap-2"
+            className="bg-admin-card border border-admin-border rounded-lg p-5 hover:border-admin-primary transition-colors flex flex-col gap-2 shadow-[0_2px_10px_rgba(51,33,38,0.03)]"
           >
-            <div className="flex items-center justify-between text-navy-text-muted">
+            <div className="flex items-center justify-between text-admin-muted">
               <span className="font-label text-label-md">{label}</span>
               <Icon className={`w-5 h-5 ${accent}`} />
             </div>
-            <span className="font-headline text-display-md-mobile text-white tabular-nums">
+            <span className="font-headline text-display-md-mobile text-admin-text tabular-nums">
               {value}
             </span>
             <span className={`font-body text-body-sm ${accent}`}>{sub}</span>
@@ -181,57 +181,57 @@ export function AdminDashboardPage() {
 
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-6">
         {/* Recent Inquiries */}
-        <section className="xl:col-span-7 bg-navy-surface border border-navy-border rounded-lg p-6 flex flex-col gap-4">
+        <section className="xl:col-span-7 bg-admin-card border border-admin-border rounded-lg p-6 flex flex-col gap-4 shadow-[0_2px_10px_rgba(51,33,38,0.03)]">
           <div className="flex items-center justify-between">
-            <h2 className="font-headline text-headline-md text-white">
+            <h2 className="font-headline text-headline-md text-admin-primary">
               Recent Inquiries
             </h2>
             <Link
               to="/admin/inquiries"
-              className="font-label text-label-sm text-accent hover:underline"
+              className="font-label text-label-sm text-admin-primary hover:text-admin-primary-hover hover:underline"
             >
               Manage all →
             </Link>
           </div>
 
           {data.recentInquiries.length === 0 ? (
-            <p className="p-6 rounded bg-navy-surface-elevated border border-navy-border text-navy-text-muted text-center font-body text-body-sm">
+            <p className="p-6 rounded bg-admin-bg border border-admin-border text-admin-muted text-center font-body text-body-sm">
               No student inquiries submitted yet.
             </p>
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse">
                 <thead>
-                  <tr className="border-b border-navy-border text-navy-text-muted font-label text-label-sm">
-                    <th className="py-2.5 pr-3">Student</th>
-                    <th className="py-2.5 pr-3">College</th>
-                    <th className="py-2.5 pr-3">Date</th>
-                    <th className="py-2.5">Status</th>
+                  <tr className="border-b border-admin-border text-admin-muted font-label text-label-sm bg-admin-sidebar/50">
+                    <th className="py-2.5 px-3">Student</th>
+                    <th className="py-2.5 px-3">College</th>
+                    <th className="py-2.5 px-3">Date</th>
+                    <th className="py-2.5 px-3">Status</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-navy-border text-body-sm">
+                <tbody className="divide-y divide-admin-border text-body-sm">
                   {data.recentInquiries.map((inq) => (
-                    <tr key={inq.id}>
-                      <td className="py-3 pr-3">
-                        <p className="text-white font-medium">
+                    <tr key={inq.id} className="hover:bg-admin-bg/60">
+                      <td className="py-3 px-3">
+                        <p className="text-admin-text font-medium">
                           {inq.student?.studentProfile?.fullName ||
                             inq.student?.fullName ||
                             inq.student?.username}
                         </p>
-                        <p className="text-xs text-navy-text-muted font-mono">
+                        <p className="text-xs text-admin-muted font-mono">
                           {inq.referenceCode}
                         </p>
                       </td>
-                      <td className="py-3 pr-3 text-navy-text">
+                      <td className="py-3 px-3 text-admin-text">
                         {inq.college?.shortName ||
                           inq.college?.name ||
                           inq.preferredCollegeText ||
                           '—'}
                       </td>
-                      <td className="py-3 pr-3 text-navy-text-muted whitespace-nowrap">
+                      <td className="py-3 px-3 text-admin-muted whitespace-nowrap">
                         {formatDate(inq.createdAt)}
                       </td>
-                      <td className="py-3">
+                      <td className="py-3 px-3">
                         <InquiryStatusBadge status={inq.status} theme="dark" />
                       </td>
                     </tr>
@@ -243,21 +243,21 @@ export function AdminDashboardPage() {
         </section>
 
         {/* Recent Counseling */}
-        <section className="xl:col-span-5 bg-navy-surface border border-navy-border rounded-lg p-6 flex flex-col gap-4">
+        <section className="xl:col-span-5 bg-admin-card border border-admin-border rounded-lg p-6 flex flex-col gap-4 shadow-[0_2px_10px_rgba(51,33,38,0.03)]">
           <div className="flex items-center justify-between">
-            <h2 className="font-headline text-headline-md text-white">
+            <h2 className="font-headline text-headline-md text-admin-primary">
               Counseling Requests
             </h2>
             <Link
               to="/admin/counseling"
-              className="font-label text-label-sm text-accent hover:underline"
+              className="font-label text-label-sm text-admin-primary hover:text-admin-primary-hover hover:underline"
             >
               Manage all →
             </Link>
           </div>
 
           {data.recentCounseling.length === 0 ? (
-            <p className="p-6 rounded bg-navy-surface-elevated border border-navy-border text-navy-text-muted text-center font-body text-body-sm">
+            <p className="p-6 rounded bg-admin-bg border border-admin-border text-admin-muted text-center font-body text-body-sm">
               No counseling requests yet.
             </p>
           ) : (
@@ -265,10 +265,10 @@ export function AdminDashboardPage() {
               {data.recentCounseling.map((session) => (
                 <div
                   key={session.id}
-                  className="p-4 rounded-md bg-navy-surface-elevated border border-navy-border flex flex-col gap-1.5"
+                  className="p-4 rounded-md bg-admin-bg border border-admin-border flex flex-col gap-1.5"
                 >
                   <div className="flex items-start justify-between gap-2">
-                    <span className="font-label text-label-lg text-white">
+                    <span className="font-label text-label-lg text-admin-text">
                       {session.topic}
                     </span>
                     <CounselingStatusBadge
@@ -276,13 +276,13 @@ export function AdminDashboardPage() {
                       theme="dark"
                     />
                   </div>
-                  <span className="font-body text-body-sm text-navy-text-muted">
+                  <span className="font-body text-body-sm text-admin-muted">
                     {session.student?.studentProfile?.fullName ||
                       session.student?.fullName ||
                       session.student?.username}{' '}
                     · {session.counselingType.replace('_', ' ')}
                   </span>
-                  <span className="font-body text-xs text-emerald-400">
+                  <span className="font-body text-xs text-admin-success font-medium">
                     {session.scheduledAt
                       ? `Scheduled: ${formatDateTime(session.scheduledAt)}`
                       : session.preferredDate
