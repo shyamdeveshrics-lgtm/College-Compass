@@ -11,19 +11,22 @@ dotenv.config();
 
 const app = express();
 
-// Allowed CORS origins (supports comma-separated CORS_ORIGIN env var for production)
-const defaultOrigins = ["http://localhost:5173", "http://127.0.0.1:5173"];
+// Allowed CORS origins (no wildcards; supports comma-separated CORS_ORIGIN env var)
+const defaultOrigins = [
+    "http://localhost:5173",
+    "https://college-compass-wheat.vercel.app"
+];
 const configuredOrigins = (process.env.CORS_ORIGIN ?? "")
     .split(",")
-    .map((origin) => origin.trim())
-    .filter(Boolean);
+    .map((origin) => origin.trim().replace(/\/+$/, ""))
+    .filter((origin) => origin && origin !== "*");
 
 const allowedOrigins = Array.from(new Set([...defaultOrigins, ...configuredOrigins]));
 
 app.use(
     cors({
         origin(origin, callback) {
-            if (!origin || allowedOrigins.includes(origin)) {
+            if (!origin || allowedOrigins.includes(origin.replace(/\/+$/, ""))) {
                 return callback(null, true);
             }
             return callback(new Error(`Origin ${origin} is not allowed by CORS policy.`));
