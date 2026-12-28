@@ -1,7 +1,13 @@
+import { API_BASE_URL } from '../config/api';
+
 const TOKEN_KEY = 'cc_auth_token';
 
-export const API_BASE_URL =
-  import.meta.env.VITE_API_URL?.replace(/\/$/, '') || 'http://localhost:5000/api';
+export { API_BASE_URL };
+
+const API_ROOT = (() => {
+  const trimmed = API_BASE_URL.trim().replace(/\/+$/, '');
+  return trimmed.endsWith('/api') ? trimmed : `${trimmed}/api`;
+})();
 
 export class ApiError extends Error {
   status: number;
@@ -14,17 +20,12 @@ export class ApiError extends Error {
 }
 
 export function getStoredToken(): string | null {
-  return localStorage.getItem(TOKEN_KEY) ?? sessionStorage.getItem(TOKEN_KEY);
+  return sessionStorage.getItem(TOKEN_KEY);
 }
 
-export function setStoredToken(token: string, rememberMe: boolean) {
+export function setStoredToken(token: string) {
   localStorage.removeItem(TOKEN_KEY);
-  sessionStorage.removeItem(TOKEN_KEY);
-  if (rememberMe) {
-    localStorage.setItem(TOKEN_KEY, token);
-  } else {
-    sessionStorage.setItem(TOKEN_KEY, token);
-  }
+  sessionStorage.setItem(TOKEN_KEY, token);
 }
 
 export function clearStoredToken() {
@@ -62,7 +63,7 @@ export async function apiRequest<T>(
 
   let response: Response;
   try {
-    response = await fetch(`${API_BASE_URL}${path}`, {
+    response = await fetch(`${API_ROOT}${path}`, {
       ...rest,
       headers,
       body: body !== undefined ? JSON.stringify(body) : undefined,

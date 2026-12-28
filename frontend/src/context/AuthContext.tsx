@@ -19,7 +19,6 @@ interface LoginPayload {
   username: string;
   password: string;
   role: UserRole;
-  rememberMe: boolean;
 }
 
 interface AuthContextValue {
@@ -88,11 +87,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         username: payload.username,
         password: payload.password,
         role: payload.role,
-        rememberMe: payload.rememberMe,
       },
     });
 
-    setStoredToken(response.data.token, payload.rememberMe);
+    setStoredToken(response.data.token);
     setUser(response.data.user);
     setLogoutNotice(false);
     return response.data.user;

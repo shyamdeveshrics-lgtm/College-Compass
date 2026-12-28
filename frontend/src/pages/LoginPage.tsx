@@ -52,6 +52,7 @@ export function LoginPage() {
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    if (isLoading) return;
     setAlert(null);
     clearLogoutNotice();
 
@@ -81,7 +82,6 @@ export function LoginPage() {
         username: trimmedUsername,
         password,
         role: selectedCategory === 'admin' ? 'ADMIN' : 'STUDENT',
-        rememberMe,
       });
 
       navigate(authenticatedUser.role === 'ADMIN' ? '/admin' : '/student', {
