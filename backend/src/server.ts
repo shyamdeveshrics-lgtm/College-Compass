@@ -88,7 +88,8 @@ app.use((err: Error, _req: express.Request, res: express.Response, _next: expres
 });
 
 const PORT = Number(process.env.PORT) || 5000;
+const HOST = "0.0.0.0";
 
-app.listen(PORT, () => {
-    console.log(`CollegeCompass server running on port ${PORT}`);
+app.listen(PORT, HOST, () => {
+    console.log(`CollegeCompass server running on http://${HOST}:${PORT}`);
 });
